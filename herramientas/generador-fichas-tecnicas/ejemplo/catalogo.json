@@ -1,0 +1,14 @@
+{
+  "fuentes": [{"id": "ENSAYO-A", "documento": "Documento de ensayo LINEA-A", "revision": "1", "referencia": "fuente.md"}],
+  "productos": [
+    {
+      "nombre": "Bandeja modular A",
+      "familia": "Organización de taller",
+      "campos_obligatorios": ["Largo", "Carga nominal", "Acabado"],
+      "variantes": [
+        {"sku": "A-45", "fuente": "ENSAYO-A", "ubicacion": "Tabla de referencias, fila A-45", "valores": {"Largo": "450 mm", "Carga nominal": "12 kg", "Acabado": "Mate"}},
+        {"sku": "A-60", "fuente": "ENSAYO-A", "ubicacion": "Tabla de referencias, fila A-60", "valores": {"Largo": "600 mm", "Acabado": "Mate"}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "regiones": [
+    "Costa",
+    "Valle"
+  ],
+  "dias_preparacion": 5,
+  "servicios": {
+    "Estudio hídrico": [
+      "balance hídrico",
+      "caudal"
+    ],
+    "Inspección de obras": [
+      "inspección de obras",
+      "levantamiento de terreno"
+    ],
+    "Diseño eléctrico": [
+      "memoria eléctrica",
+      "esquema unifilar"
+    ]
+  }
+}

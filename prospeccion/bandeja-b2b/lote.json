@@ -1,0 +1,81 @@
+{
+  "candidatos": [
+    {
+      "empresa": "Taller lirio Ejemplo",
+      "sitio": "https://lirio.example.invalid",
+      "correo": "compras@lirio.example.invalid",
+      "fuente": "https://lirio.example.invalid/compras",
+      "cita": "Recepción de propuestas: compras@lirio.example.invalid",
+      "senal": "El taller anuncia ampliación y apertura de compras."
+    },
+    {
+      "empresa": "Taller cedro Ejemplo",
+      "sitio": "https://cedro.example.invalid",
+      "correo": "compras@cedro.example.invalid",
+      "fuente": "https://cedro.example.invalid/compras",
+      "cita": "Recepción de propuestas: compras@cedro.example.invalid",
+      "senal": "El taller anuncia ampliación y apertura de compras."
+    },
+    {
+      "empresa": "Taller nube Ejemplo",
+      "sitio": "https://nube.example.invalid",
+      "correo": "compras@nube.example.invalid",
+      "fuente": "https://nube.example.invalid/compras",
+      "cita": "Recepción de propuestas: compras@nube.example.invalid",
+      "senal": "El taller anuncia ampliación y apertura de compras."
+    },
+    {
+      "empresa": "Taller trebol Ejemplo",
+      "sitio": "https://trebol.example.invalid",
+      "correo": "compras@trebol.example.invalid",
+      "fuente": "https://trebol.example.invalid/compras",
+      "cita": "Recepción de propuestas: compras@trebol.example.invalid",
+      "senal": "El taller anuncia ampliación y apertura de compras."
+    },
+    {
+      "empresa": "Taller olmo Ejemplo",
+      "sitio": "https://olmo.example.invalid",
+      "correo": "compras@olmo.example.invalid",
+      "fuente": "https://olmo.example.invalid/compras",
+      "cita": "Consultas mediante formulario público.",
+      "senal": "El taller anuncia ampliación y apertura de compras."
+    },
+    {
+      "empresa": "Taller junco Ejemplo",
+      "sitio": "https://junco.example.invalid",
+      "correo": "compras@junco.example.invalid",
+      "fuente": "https://junco.example.invalid/compras",
+      "cita": "Recepción de propuestas: compras@junco.example.invalid",
+      "senal": "Cambió la dirección de la oficina."
+    },
+    {
+      "empresa": "Taller lirio Ejemplo",
+      "sitio": "https://lirio.example.invalid",
+      "correo": "compras@lirio.example.invalid",
+      "fuente": "https://lirio.example.invalid/compras",
+      "cita": "Recepción de propuestas: compras@lirio.example.invalid",
+      "senal": "El taller anuncia ampliación y apertura de compras."
+    }
+  ],
+  "decisiones": [
+    {
+      "dominio": "lirio.example.invalid",
+      "accion": "aprobar"
+    },
+    {
+      "dominio": "cedro.example.invalid",
+      "accion": "aprobar"
+    },
+    {
+      "dominio": "nube.example.invalid",
+      "accion": "descartar"
+    }
+  ],
+  "eventos": [
+    {
+      "dominio": "cedro.example.invalid",
+      "tipo": "enviado_manual",
+      "fecha": "2025-05-02"
+    }
+  ]
+}

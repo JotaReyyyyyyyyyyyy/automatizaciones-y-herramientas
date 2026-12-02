@@ -1,0 +1,87 @@
+[
+  {
+    "id": "CON-701",
+    "entidad": "Consejo Costa Ejemplo",
+    "titulo": "Diagnóstico de canales",
+    "region": "Costa",
+    "publicacion": "2025-05-01",
+    "cierre": "2025-05-26",
+    "fuente": "https://compras.example.invalid/avisos/CON-701",
+    "extractos": [
+      {
+        "seccion": "Bases, numeral 1",
+        "texto": "Entregar balance hídrico y estimación de caudal.",
+        "url": "https://compras.example.invalid/bases/CON-701#numeral-1"
+      },
+      {
+        "seccion": "Bases, numeral 2",
+        "texto": "Incluir levantamiento de terreno de las obras.",
+        "url": "https://compras.example.invalid/bases/CON-701#numeral-2"
+      }
+    ]
+  },
+  {
+    "id": "CON-702",
+    "entidad": "Servicios Valle Ejemplo",
+    "titulo": "Diseño de subestación",
+    "region": "Valle",
+    "publicacion": "2025-05-01",
+    "cierre": "2025-05-15",
+    "fuente": "https://compras.example.invalid/avisos/CON-702",
+    "extractos": [
+      {
+        "seccion": "Bases, numeral 1",
+        "texto": "La memoria eléctrica debe acompañar al esquema unifilar.",
+        "url": "https://compras.example.invalid/bases/CON-702#numeral-1"
+      }
+    ]
+  },
+  {
+    "id": "CON-703",
+    "entidad": "Entidad Meseta Ejemplo",
+    "titulo": "Inspección regional",
+    "region": "Meseta",
+    "publicacion": "2025-05-01",
+    "cierre": "2025-05-24",
+    "fuente": "https://compras.example.invalid/avisos/CON-703",
+    "extractos": [
+      {
+        "seccion": "Bases, numeral 1",
+        "texto": "Se requiere inspección de obras.",
+        "url": "https://compras.example.invalid/bases/CON-703#numeral-1"
+      }
+    ]
+  },
+  {
+    "id": "CON-704",
+    "entidad": "Organización Valle Ejemplo",
+    "titulo": "Estudio cerrado",
+    "region": "Valle",
+    "publicacion": "2025-05-01",
+    "cierre": "2025-05-03",
+    "fuente": "https://compras.example.invalid/avisos/CON-704",
+    "extractos": [
+      {
+        "seccion": "Bases, numeral 1",
+        "texto": "Deberá justificarse el caudal.",
+        "url": "https://compras.example.invalid/bases/CON-704#numeral-1"
+      }
+    ]
+  },
+  {
+    "id": "CON-705",
+    "entidad": "Consejo Costa Ejemplo",
+    "titulo": "Compra de muebles",
+    "region": "Costa",
+    "publicacion": "2025-05-01",
+    "cierre": "2025-05-30",
+    "fuente": "https://compras.example.invalid/avisos/CON-705",
+    "extractos": [
+      {
+        "seccion": "Bases, numeral 1",
+        "texto": "Se solicitan mesas y sillas para el auditorio.",
+        "url": "https://compras.example.invalid/bases/CON-705#numeral-1"
+      }
+    ]
+  }
+]

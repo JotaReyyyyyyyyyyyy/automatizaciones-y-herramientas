@@ -1,0 +1,40 @@
+{
+  "titulo": "Planificar un inventario",
+  "subtitulo": "Sesión introductoria · ejemplo",
+  "laminas": [
+    {
+      "tipo": "contenido",
+      "titulo": "¿Qué pregunta responde el inventario?",
+      "lineas": [
+        "Cuánto hay disponible hoy",
+        "Qué se necesita para el próximo período",
+        "Cómo detectar diferencias entre registro y conteo"
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "titulo": "Flujo de reposición",
+      "lineas": [
+        "Contar",
+        "Comparar",
+        "Cotizar",
+        "Reponer"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "titulo": "Práctica rápida",
+      "enunciado": "Hay 24 unidades y el mínimo operativo es de 30. El proveedor entrega en cajas de 12.",
+      "pregunta": "¿Cuántas cajas necesitas comprar para cubrir el mínimo? Explica qué dato faltaría para estimar la orden de la próxima semana."
+    },
+    {
+      "tipo": "cierre",
+      "titulo": "Antes de pedir",
+      "lineas": [
+        "Verifica el stock físico",
+        "Anota la fecha de corte",
+        "Confirma el tamaño de la caja"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "pieza-feria",
+    "titulo": "Feria del Taller Nube",
+    "texto": "El taller abre sus puertas a las diez.",
+    "canales": [
+      "boletin",
+      "mural"
+    ],
+    "salida": "2030-05-18T09:00:00-04:00"
+  },
+  {
+    "id": "pieza-visita",
+    "titulo": "Visita al taller",
+    "texto": "Visítanos el sábado.",
+    "canales": [
+      "mural"
+    ],
+    "salida": "2030-05-19T09:00:00-04:00"
+  }
+]

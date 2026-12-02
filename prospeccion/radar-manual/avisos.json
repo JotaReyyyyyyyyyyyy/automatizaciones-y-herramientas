@@ -1,0 +1,47 @@
+[
+  {
+    "id": "EXP-101",
+    "organizacion": "Cooperativa Laguna Ejemplo",
+    "titulo": "Ampliación del taller",
+    "evidencia": "Se abre consulta para ampliar drenaje y abastecimiento de agua.",
+    "fecha": "2025-05-06",
+    "fuente": "https://avisos.example.invalid/taller",
+    "correo": "oficina@taller.example.invalid"
+  },
+  {
+    "id": "EXP-102",
+    "organizacion": "Taller Brisa Ejemplo",
+    "titulo": "Adecuación del galpón",
+    "evidencia": "El permiso exige revisar drenaje y abastecimiento de agua.",
+    "fecha": "2025-05-05",
+    "fuente": "https://avisos.example.invalid/galpon",
+    "correo": "oficina@galpon.example.invalid"
+  },
+  {
+    "id": "EXP-103",
+    "organizacion": "Fabricación Violeta Ejemplo",
+    "titulo": "Traslado de un almacén",
+    "evidencia": "Se modificará la dirección comercial del almacén.",
+    "fecha": "2025-01-12",
+    "fuente": "https://avisos.example.invalid/almacen",
+    "correo": "oficina@almacen.example.invalid"
+  },
+  {
+    "id": "EXP-104",
+    "organizacion": "Industria Mirador Ejemplo",
+    "titulo": "Consulta de obras",
+    "evidencia": "La consulta revisa el abastecimiento de agua y el drenaje del patio.",
+    "fecha": "2025-05-07",
+    "fuente": "https://avisos.example.invalid/patio",
+    "correo": "oficina@patio.example.invalid"
+  },
+  {
+    "id": "EXP-105",
+    "organizacion": "Cooperativa Nube Ejemplo",
+    "titulo": "Segunda nave",
+    "evidencia": "El drenaje y el abastecimiento de agua figuran en el proyecto.",
+    "fecha": "2025-05-06",
+    "fuente": "https://avisos.example.invalid/nave",
+    "correo": "oficina@nave.example.invalid"
+  }
+]

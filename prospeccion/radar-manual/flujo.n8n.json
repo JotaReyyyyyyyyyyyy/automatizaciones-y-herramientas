@@ -1,0 +1,97 @@
+{
+  "id": "RadarExpedDemo01",
+  "name": "Radar manual | Recepción de expedientes",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "72be5a30-1111-4111-8111-111111111111",
+      "name": "Demostración local",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const avisos = [\n  {\n    \"id\": \"EXP-101\",\n    \"organizacion\": \"Cooperativa Laguna Ejemplo\",\n    \"titulo\": \"Ampliación del taller\",\n    \"evidencia\": \"Se abre consulta para ampliar drenaje y abastecimiento de agua.\",\n    \"fecha\": \"2025-05-06\",\n    \"fuente\": \"https://avisos.example.invalid/taller\",\n    \"correo\": \"oficina@taller.example.invalid\"\n  },\n  {\n    \"id\": \"EXP-102\",\n    \"organizacion\": \"Taller Brisa Ejemplo\",\n    \"titulo\": \"Adecuación del galpón\",\n    \"evidencia\": \"El permiso exige revisar drenaje y abastecimiento de agua.\",\n    \"fecha\": \"2025-05-05\",\n    \"fuente\": \"https://avisos.example.invalid/galpon\",\n    \"correo\": \"oficina@galpon.example.invalid\"\n  },\n  {\n    \"id\": \"EXP-103\",\n    \"organizacion\": \"Fabricación Violeta Ejemplo\",\n    \"titulo\": \"Traslado de un almacén\",\n    \"evidencia\": \"Se modificará la dirección comercial del almacén.\",\n    \"fecha\": \"2025-01-12\",\n    \"fuente\": \"https://avisos.example.invalid/almacen\",\n    \"correo\": \"oficina@almacen.example.invalid\"\n  },\n  {\n    \"id\": \"EXP-104\",\n    \"organizacion\": \"Industria Mirador Ejemplo\",\n    \"titulo\": \"Consulta de obras\",\n    \"evidencia\": \"La consulta revisa el abastecimiento de agua y el drenaje del patio.\",\n    \"fecha\": \"2025-05-07\",\n    \"fuente\": \"https://avisos.example.invalid/patio\",\n    \"correo\": \"oficina@patio.example.invalid\"\n  },\n  {\n    \"id\": \"EXP-105\",\n    \"organizacion\": \"Cooperativa Nube Ejemplo\",\n    \"titulo\": \"Segunda nave\",\n    \"evidencia\": \"El drenaje y el abastecimiento de agua figuran en el proyecto.\",\n    \"fecha\": \"2025-05-06\",\n    \"fuente\": \"https://avisos.example.invalid/nave\",\n    \"correo\": \"oficina@nave.example.invalid\"\n  }\n];\nreturn [{ json: { avisos } }];"
+      },
+      "id": "72be5a30-2222-4222-8222-222222222222",
+      "name": "Muestra ficticia",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "72be5a30-3333-4333-8333-333333333333",
+      "name": "Recibir lote",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const entrada = $input.all().flatMap(item => item.json.avisos ?? [item.json]);\nconst unicos = new Map();\nfor (const aviso of entrada) {\n  if (!aviso.id || !aviso.titulo || !aviso.organizacion || !/^https:\\/\\/[^/\\s]+/i.test(aviso.fuente ?? '') || !aviso.evidencia?.trim() || !/^\\d{4}-\\d{2}-\\d{2}$/.test(aviso.fecha ?? '')) {\n    throw new Error('Aviso incompleto: se requiere ID, título, organización, fecha ISO, enlace HTTPS y evidencia.');\n  }\n  const anterior = unicos.get(aviso.id);\n  if (anterior && JSON.stringify(anterior) !== JSON.stringify(aviso)) throw new Error('ID con versiones distintas: ' + aviso.id);\n  unicos.set(aviso.id, aviso);\n}\nreturn [{json: {avisos: [...unicos.values()], recibidos: entrada.length, unicos: unicos.size}}];"
+      },
+      "id": "72be5a30-4444-4444-8444-444444444444",
+      "name": "Verificar y normalizar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Demostración local": {
+      "main": [
+        [
+          {
+            "node": "Muestra ficticia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Muestra ficticia": {
+      "main": [
+        [
+          {
+            "node": "Verificar y normalizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recibir lote": {
+      "main": [
+        [
+          {
+            "node": "Verificar y normalizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "72be5a30-5555-4555-8555-555555555555"
+}

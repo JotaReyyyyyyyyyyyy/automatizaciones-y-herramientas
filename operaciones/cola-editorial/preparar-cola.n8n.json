@@ -1,0 +1,50 @@
+{
+  "id": "DemoColaEdit01",
+  "name": "Preparar cola editorial aprobada",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "b071ee1b-44e4-4ec8-a86e-3f91ab14c4a0",
+      "name": "Recibir exportación",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const salida = [];\nconst claves = new Set();\nfor (const item of $input.all()) {\n  if (!Array.isArray(item.json.salidas)) throw new Error('Falta la lista salidas.');\n  for (const fila of item.json.salidas) {\n    if (fila.estado !== 'aprobada') continue;\n    if (!fila.clave || !fila.canal || !fila.revisor || !fila.texto) throw new Error('Salida incompleta.');\n    if (!claves.has(fila.clave)) {\n      salida.push({json: fila});\n      claves.add(fila.clave);\n    }\n  }\n}\nreturn salida;"
+      },
+      "id": "54ba843b-7db1-4981-b6db-269eef8debb5",
+      "name": "Desglosar por canal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        230,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Recibir exportación": {
+      "main": [
+        [
+          {
+            "node": "Desglosar por canal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

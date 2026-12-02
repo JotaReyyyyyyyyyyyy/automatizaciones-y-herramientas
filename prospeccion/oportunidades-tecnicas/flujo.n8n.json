@@ -1,0 +1,97 @@
+{
+  "id": "AvisosTecnicos01",
+  "name": "Oportunidades técnicas | Normalización de bases",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c1d3ab47-1111-4111-8111-111111111111",
+      "name": "Demostración local",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const avisos = [\n  {\n    \"id\": \"CON-701\",\n    \"entidad\": \"Consejo Costa Ejemplo\",\n    \"titulo\": \"Diagnóstico de canales\",\n    \"region\": \"Costa\",\n    \"publicacion\": \"2025-05-01\",\n    \"cierre\": \"2025-05-26\",\n    \"fuente\": \"https://compras.example.invalid/avisos/CON-701\",\n    \"extractos\": [\n      {\n        \"seccion\": \"Bases, numeral 1\",\n        \"texto\": \"Entregar balance hídrico y estimación de caudal.\",\n        \"url\": \"https://compras.example.invalid/bases/CON-701#numeral-1\"\n      },\n      {\n        \"seccion\": \"Bases, numeral 2\",\n        \"texto\": \"Incluir levantamiento de terreno de las obras.\",\n        \"url\": \"https://compras.example.invalid/bases/CON-701#numeral-2\"\n      }\n    ]\n  },\n  {\n    \"id\": \"CON-702\",\n    \"entidad\": \"Servicios Valle Ejemplo\",\n    \"titulo\": \"Diseño de subestación\",\n    \"region\": \"Valle\",\n    \"publicacion\": \"2025-05-01\",\n    \"cierre\": \"2025-05-15\",\n    \"fuente\": \"https://compras.example.invalid/avisos/CON-702\",\n    \"extractos\": [\n      {\n        \"seccion\": \"Bases, numeral 1\",\n        \"texto\": \"La memoria eléctrica debe acompañar al esquema unifilar.\",\n        \"url\": \"https://compras.example.invalid/bases/CON-702#numeral-1\"\n      }\n    ]\n  },\n  {\n    \"id\": \"CON-703\",\n    \"entidad\": \"Entidad Meseta Ejemplo\",\n    \"titulo\": \"Inspección regional\",\n    \"region\": \"Meseta\",\n    \"publicacion\": \"2025-05-01\",\n    \"cierre\": \"2025-05-24\",\n    \"fuente\": \"https://compras.example.invalid/avisos/CON-703\",\n    \"extractos\": [\n      {\n        \"seccion\": \"Bases, numeral 1\",\n        \"texto\": \"Se requiere inspección de obras.\",\n        \"url\": \"https://compras.example.invalid/bases/CON-703#numeral-1\"\n      }\n    ]\n  },\n  {\n    \"id\": \"CON-704\",\n    \"entidad\": \"Organización Valle Ejemplo\",\n    \"titulo\": \"Estudio cerrado\",\n    \"region\": \"Valle\",\n    \"publicacion\": \"2025-05-01\",\n    \"cierre\": \"2025-05-03\",\n    \"fuente\": \"https://compras.example.invalid/avisos/CON-704\",\n    \"extractos\": [\n      {\n        \"seccion\": \"Bases, numeral 1\",\n        \"texto\": \"Deberá justificarse el caudal.\",\n        \"url\": \"https://compras.example.invalid/bases/CON-704#numeral-1\"\n      }\n    ]\n  },\n  {\n    \"id\": \"CON-705\",\n    \"entidad\": \"Consejo Costa Ejemplo\",\n    \"titulo\": \"Compra de muebles\",\n    \"region\": \"Costa\",\n    \"publicacion\": \"2025-05-01\",\n    \"cierre\": \"2025-05-30\",\n    \"fuente\": \"https://compras.example.invalid/avisos/CON-705\",\n    \"extractos\": [\n      {\n        \"seccion\": \"Bases, numeral 1\",\n        \"texto\": \"Se solicitan mesas y sillas para el auditorio.\",\n        \"url\": \"https://compras.example.invalid/bases/CON-705#numeral-1\"\n      }\n    ]\n  }\n];\nreturn [{ json: { avisos } }];"
+      },
+      "id": "c1d3ab47-2222-4222-8222-222222222222",
+      "name": "Muestra ficticia",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "c1d3ab47-3333-4333-8333-333333333333",
+      "name": "Recibir lote",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const entrada = $input.all().flatMap(item => item.json.avisos ?? [item.json]);\nconst unicos = new Map();\nfor (const aviso of entrada) {\n  if (!aviso.id || !aviso.titulo || !aviso.entidad || !aviso.region || !/^https:\\/\\/[^/\\s]+/.test(aviso.fuente ?? '') || !/^\\d{4}-\\d{2}-\\d{2}$/.test(aviso.cierre ?? '') || !/^\\d{4}-\\d{2}-\\d{2}$/.test(aviso.publicacion ?? '')) throw new Error('Convocatoria incompleta.');\n  if (!Array.isArray(aviso.extractos)) throw new Error('Adjunta una lista de extractos.');\n  const extractos = aviso.extractos.filter(e => e.seccion && e.texto && /^https:\\/\\/[^/\\s]+/.test(e.url ?? ''));\n  const normalizado = {...aviso, extractos};\n  if (unicos.has(aviso.id) && JSON.stringify(unicos.get(aviso.id)) !== JSON.stringify(normalizado)) throw new Error('ID con versiones distintas: ' + aviso.id);\n  unicos.set(aviso.id, normalizado);\n}\nreturn [{json: {avisos: [...unicos.values()], con_extractos: [...unicos.values()].filter(a => a.extractos.length).length}}];"
+      },
+      "id": "c1d3ab47-4444-4444-8444-444444444444",
+      "name": "Verificar y normalizar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Demostración local": {
+      "main": [
+        [
+          {
+            "node": "Muestra ficticia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Muestra ficticia": {
+      "main": [
+        [
+          {
+            "node": "Verificar y normalizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recibir lote": {
+      "main": [
+        [
+          {
+            "node": "Verificar y normalizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "c1d3ab47-5555-4555-8555-555555555555"
+}

@@ -1,0 +1,36 @@
+{
+  "organizacion": "Taller Nube de Papel, organización ficticia",
+  "derivacion": "Derivemos esta consulta a la coordinación del taller.",
+  "entradas": [
+    {
+      "id": "horario",
+      "ejemplos": [
+        "¿Cuál es el horario?",
+        "¿Cuándo abre el taller?",
+        "Horario de atención"
+      ],
+      "respuesta": "El taller del ejemplo atiende los martes de 10 a 13 horas.",
+      "fuente": "Manual ficticio del taller, apartado 1"
+    },
+    {
+      "id": "servicios",
+      "ejemplos": [
+        "¿Qué servicios ofrecen?",
+        "¿Hacen encuadernación?",
+        "¿Qué talleres ofrecen?"
+      ],
+      "respuesta": "En el ejemplo se ofrecen encuadernación y restauración de cuadernos.",
+      "fuente": "Catálogo ficticio, apartado 2"
+    },
+    {
+      "id": "visitas",
+      "ejemplos": [
+        "¿Cómo reservo una visita?",
+        "Reservar visita",
+        "¿Puedo agendar visita?"
+      ],
+      "respuesta": "Para agendar una visita, pide a la coordinación que confirme un cupo.",
+      "fuente": "Protocolo ficticio de visitas, apartado 3"
+    }
+  ]
+}

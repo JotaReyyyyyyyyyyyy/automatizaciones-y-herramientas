@@ -1,0 +1,6 @@
+id,fecha,tipo,categoria,concepto,monto
+plan-01,2030-06-01,presupuesto,materiales,Presupuesto para prototipos,180000
+op-001,2030-06-02,ingreso,aporte,Aporte para talleres,150000
+op-002,2030-06-04,compra,materiales,Papel y cartón,46000
+op-003,2030-06-04,traspaso,caja,Transferencia interna entre cuentas propias,12000
+op-002,2030-06-04,compra,materiales,Papel y cartón,46000

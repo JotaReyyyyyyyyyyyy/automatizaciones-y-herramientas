@@ -1,0 +1,8 @@
+{
+  "negocio": {"codigo": "taller-ejemplo", "nombre": "Taller de muestra", "rubro": "Fabricación de papelería", "descripcion": "Cuadernos de tirada corta.", "oferta": ["Cuadernos a medida", "Reparación de encuadernaciones"]},
+  "contacto": {"nombre": "Coordinación de muestra", "cargo": "Coordinación de encargos", "canal": "recepcion@example.invalid"},
+  "atencion": {"modalidad": "Por encargo", "horario": "Martes y viernes por la mañana"},
+  "encargo": {"objetivo": "Documentar el proceso de encargos", "servicios": ["Ficha de proceso", "Guía para el equipo"], "estilo": "Lenguaje cotidiano y ejemplos breves", "observaciones": "Validar el texto con coordinación."},
+  "materiales": ["guia.txt"],
+  "autorizacion": {"acepta": true, "responsable": "Coordinación de muestra", "alcance": "Usar los materiales para preparar la guía solicitada."}
+}

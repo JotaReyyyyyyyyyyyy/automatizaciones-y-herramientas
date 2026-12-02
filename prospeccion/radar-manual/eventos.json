@@ -1,0 +1,12 @@
+[
+  {
+    "id": "EXP-102",
+    "tipo": "envio_manual",
+    "fecha": "2025-05-06"
+  },
+  {
+    "id": "EXP-105",
+    "tipo": "baja",
+    "fecha": "2025-05-07"
+  }
+]

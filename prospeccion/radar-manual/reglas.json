@@ -1,0 +1,10 @@
+{
+  "vigencia_dias": 45,
+  "senales": [
+    "drenaje",
+    "abastecimiento de agua"
+  ],
+  "puntaje_minimo": 70,
+  "seguimiento_habiles": 3,
+  "pregunta": "¿Con quién podríamos revisar el alcance técnico de estas obras?"
+}

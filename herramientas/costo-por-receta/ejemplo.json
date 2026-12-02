@@ -1,0 +1,39 @@
+{
+  "nombre": "Lote de barras de avena",
+  "porciones_vendibles": 10,
+  "margen_pct": 22,
+  "comision_pct": 3.5,
+  "ingredientes": [
+    {
+      "nombre": "Avena",
+      "unidad": "g",
+      "comprada": 1000,
+      "utilizada": 750,
+      "precio_compra": 4000
+    },
+    {
+      "nombre": "Pasta de semilla",
+      "unidad": "g",
+      "comprada": 500,
+      "utilizada": 250,
+      "precio_compra": 6000
+    },
+    {
+      "nombre": "Dátiles",
+      "unidad": "g",
+      "comprada": 250,
+      "utilizada": 250,
+      "precio_compra": 2000
+    }
+  ],
+  "extras": [
+    {
+      "nombre": "Envases",
+      "total": 800
+    },
+    {
+      "nombre": "Mano de obra",
+      "total": 1200
+    }
+  ]
+}

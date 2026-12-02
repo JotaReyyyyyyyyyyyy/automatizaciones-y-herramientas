@@ -1,0 +1,23 @@
+# configuración personal y salidas de las demos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.sqlite
+*.sqlite3
+*.db
+*.eml
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+output/
+salida/
+dist/
+.claude/checkpoints/
+.DS_Store
+Thumbs.db
+.pruebas-runtime/

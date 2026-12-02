@@ -1,0 +1,97 @@
+{
+  "id": "BandejaB2BDemo01",
+  "name": "Bandeja B2B | Validación de contactos",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b4f20e13-1111-4111-8111-111111111111",
+      "name": "Demostración local",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const candidatos = [\n  {\n    \"empresa\": \"Taller lirio Ejemplo\",\n    \"sitio\": \"https://lirio.example.invalid\",\n    \"correo\": \"compras@lirio.example.invalid\",\n    \"fuente\": \"https://lirio.example.invalid/compras\",\n    \"cita\": \"Recepción de propuestas: compras@lirio.example.invalid\",\n    \"senal\": \"El taller anuncia ampliación y apertura de compras.\"\n  },\n  {\n    \"empresa\": \"Taller cedro Ejemplo\",\n    \"sitio\": \"https://cedro.example.invalid\",\n    \"correo\": \"compras@cedro.example.invalid\",\n    \"fuente\": \"https://cedro.example.invalid/compras\",\n    \"cita\": \"Recepción de propuestas: compras@cedro.example.invalid\",\n    \"senal\": \"El taller anuncia ampliación y apertura de compras.\"\n  },\n  {\n    \"empresa\": \"Taller nube Ejemplo\",\n    \"sitio\": \"https://nube.example.invalid\",\n    \"correo\": \"compras@nube.example.invalid\",\n    \"fuente\": \"https://nube.example.invalid/compras\",\n    \"cita\": \"Recepción de propuestas: compras@nube.example.invalid\",\n    \"senal\": \"El taller anuncia ampliación y apertura de compras.\"\n  },\n  {\n    \"empresa\": \"Taller trebol Ejemplo\",\n    \"sitio\": \"https://trebol.example.invalid\",\n    \"correo\": \"compras@trebol.example.invalid\",\n    \"fuente\": \"https://trebol.example.invalid/compras\",\n    \"cita\": \"Recepción de propuestas: compras@trebol.example.invalid\",\n    \"senal\": \"El taller anuncia ampliación y apertura de compras.\"\n  },\n  {\n    \"empresa\": \"Taller olmo Ejemplo\",\n    \"sitio\": \"https://olmo.example.invalid\",\n    \"correo\": \"compras@olmo.example.invalid\",\n    \"fuente\": \"https://olmo.example.invalid/compras\",\n    \"cita\": \"Consultas mediante formulario público.\",\n    \"senal\": \"El taller anuncia ampliación y apertura de compras.\"\n  },\n  {\n    \"empresa\": \"Taller junco Ejemplo\",\n    \"sitio\": \"https://junco.example.invalid\",\n    \"correo\": \"compras@junco.example.invalid\",\n    \"fuente\": \"https://junco.example.invalid/compras\",\n    \"cita\": \"Recepción de propuestas: compras@junco.example.invalid\",\n    \"senal\": \"Cambió la dirección de la oficina.\"\n  },\n  {\n    \"empresa\": \"Taller lirio Ejemplo\",\n    \"sitio\": \"https://lirio.example.invalid\",\n    \"correo\": \"compras@lirio.example.invalid\",\n    \"fuente\": \"https://lirio.example.invalid/compras\",\n    \"cita\": \"Recepción de propuestas: compras@lirio.example.invalid\",\n    \"senal\": \"El taller anuncia ampliación y apertura de compras.\"\n  }\n];\nreturn [{ json: { candidatos } }];"
+      },
+      "id": "b4f20e13-2222-4222-8222-222222222222",
+      "name": "Muestra ficticia",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "b4f20e13-3333-4333-8333-333333333333",
+      "name": "Recibir lote",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const entrada = $input.all().flatMap(item => item.json.candidatos ?? [item.json]);\nconst dominios = new Set();\nconst destinatarios = new Set();\nconst candidatos = [];\nconst omitidos = [];\nfunction host(url) {\n  const m = /^https:\\/\\/([a-z0-9.-]+)(?:[/?#]|$)/i.exec(url ?? '');\n  return m ? m[1].toLowerCase().replace(/^www\\./, '') : '';\n}\nfor (const fila of entrada) {\n  const dominio = host(fila.sitio);\n  const correo = String(fila.correo ?? '').trim().toLowerCase();\n  const publicados = String(fila.cita ?? '').toLowerCase().match(/[\\w.+%-]+@[\\w.-]+\\.[a-z]{2,}/g) ?? [];\n  if (!dominio || host(fila.fuente) !== dominio || !publicados.includes(correo) || correo.split('@')[1] !== dominio || !fila.empresa || !fila.senal) {\n    omitidos.push({empresa: fila.empresa ?? '', motivo: 'Fuente o contacto sin respaldo'});\n  } else if (dominios.has(dominio) || destinatarios.has(correo)) {\n    omitidos.push({empresa: fila.empresa, motivo: 'Duplicado en el lote'});\n  } else {\n    dominios.add(dominio); destinatarios.add(correo); candidatos.push(fila);\n  }\n}\nreturn [{json: {candidatos, decisiones: [], eventos: [], omitidos}}];"
+      },
+      "id": "b4f20e13-4444-4444-8444-444444444444",
+      "name": "Verificar y normalizar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Demostración local": {
+      "main": [
+        [
+          {
+            "node": "Muestra ficticia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Muestra ficticia": {
+      "main": [
+        [
+          {
+            "node": "Verificar y normalizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recibir lote": {
+      "main": [
+        [
+          {
+            "node": "Verificar y normalizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "b4f20e13-5555-4555-8555-555555555555"
+}

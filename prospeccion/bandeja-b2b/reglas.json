@@ -1,0 +1,9 @@
+{
+  "senales": {
+    "ampliación": 30,
+    "apertura de compras": 20
+  },
+  "minimo": 70,
+  "seguimiento_dias": 5,
+  "pregunta": "¿Podrían indicarnos quién revisa las propuestas para esta ampliación?"
+}
